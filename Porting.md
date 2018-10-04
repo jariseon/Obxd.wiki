@@ -26,7 +26,9 @@ _Note:_ if you are porting another JUCE plugin, just modify TARGET, SOURCES, and
 
 ## 3. interfacing Web Audio API
 
-WAM runs as a Web Audio API AudioWorklet, which consists of two classes: __AudioWorkletProcessor__ runs hardcore DSP inside browser's audio thread, while __AudioWorkletNode__ exposes a JS interface to the processor and its GUI on browser's main thread. `WAM/web/worklet/obxd-awp.js` inherits WAMProcessor (which in turn inherits AudioWorkletProcessor) to hide most complexity involved when interfacing a WASM module. The constructor in OBXD simply passes WASM module to its superclass, and defines its audio io configuration.
+WAM runs as a Web Audio API AudioWorklet, which consists of two classes: __AudioWorkletProcessor__ runs hardcore DSP inside browser's audio thread, while __AudioWorkletNode__ exposes a JS interface to the processor and its GUI on browser's main thread.
+
+`WAM/web/worklet/obxd-awp.js` inherits WAMProcessor (which in turn inherits AudioWorkletProcessor) to hide most complexity involved when interfacing a WASM module. The constructor in OBXD simply passes WASM module to its superclass, and defines its audio io configuration.
 
 `WAM/web/obxd.js` is more involved. It derives from WAMController (which in turn inherits AudioWorkletNode) to implement the main thread counterpart of the processor. Here are its main highlights:
 
